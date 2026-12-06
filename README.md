@@ -2,7 +2,7 @@
 
 Course project for Agility Management Fundamentals (IMC Krems). Static site, no backend, grows sprint by sprint.
 
-Live: https://anastasiastanchevici-eng.github.io/wine-platform/
+Live: https://stanchevicid-hash.github.io/wine-platform/
 
 ## Sprint 1 (tag `sprint-1`)
 - PB-01 choose city and date
