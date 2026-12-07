@@ -1,0 +1,8 @@
+Third-party libraries vendored in this folder (pinned versions, unmodified):
+
+qrcode-generator 2.0.4  (dist/qrcode.mjs)        MIT         (c) 2009 Kazuhiko Arase       LICENSE.qrcode-generator.txt
+html5-qrcode 2.3.8      (html5-qrcode.min.js)    Apache-2.0  (c) 2020 MEBJAS (minhazav)    LICENSE.html5-qrcode.txt
+SheetJS xlsx 0.18.5     (xlsx.full.min.js)       Apache-2.0  (c) 2012-present SheetJS LLC  LICENSE.sheetjs.txt
+  Community Edition. Loaded only on the winery wine-list upload screen.
+
+html5-qrcode and SheetJS are loaded lazily (scanner and upload screens only).
