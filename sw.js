@@ -1,5 +1,5 @@
-// Offline cache for the festival demo: app shell + modules cache-first, Google Fonts stale-while-revalidate.
-const VERSION = 'awe-v4.0.0';
+// Offline cache for the festival demo: own files network-first (fresh after each deploy, cache when offline), Google Fonts stale-while-revalidate.
+const VERSION = 'awe-v4.1.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -31,8 +31,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => {
+  e.respondWith(fetch(req).then(r => {
     if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return r;
-  }).catch(() => (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+  }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
 });
