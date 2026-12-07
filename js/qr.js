@@ -33,6 +33,19 @@ export async function pickupCode(p) {
 }
 
 // Returns { ok, type: 'T'|'P'|'URL', data, manual } or { ok: false }.
+// The demo key ships with the page, so a signed payload can still be forged: accept only the exact shapes this app writes.
+const CITY = c => c === 'sha' || c === 'nyc';
+const INT = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+function valid(type, d) {
+  if (!d || typeof d !== 'object') return false;
+  if (type === 'T') return /^[A-Z2-9]{5}$/.test(d.id) && CITY(d.c) && (d.d === 'pass' || /^\d{4}-\d{2}-\d{2}$/.test(d.d))
+    && (d.n === undefined || (typeof d.n === 'string' && d.n.length <= 24)) && (d.b2b === undefined || d.b2b === 1 || d.b2b === true);
+  if (type === 'P') return /^[A-Z2-9]{6}$/.test(d.o) && (d.c === undefined || CITY(d.c)) && (d.bth === 'EXIT' || INT(d.bth, 1, 26))
+    && (d.p === undefined || INT(d.p, 1, 99)) && Array.isArray(d.items) && d.items.length >= 1 && d.items.length <= 10
+    && d.items.every(i => Array.isArray(i) && /^wy\d{1,2}-(\d{1,2}|c[A-Z2-9]{4})$/.test(i[0]) && (i[1] === 'g' || i[1] === 'b') && INT(i[2], 1, 99));
+  return false;
+}
+
 export async function decode(raw) {
   const text = String(raw || '').trim();
   if (/#\/booth\/[a-z]{3}-\d{1,2}/.test(text)) return { ok: true, type: 'URL', data: text.slice(text.indexOf('#/')) };
@@ -41,7 +54,8 @@ export async function decode(raw) {
     if (!type || !payload || !sig) return { ok: false };
     try {
       if ((await sig16(type + '|' + payload)) !== sig) return { ok: false };
-      return { ok: true, type, data: JSON.parse(new TextDecoder().decode(unb64u(payload))) };
+      const data = JSON.parse(new TextDecoder().decode(unb64u(payload)));
+      return valid(type, data) ? { ok: true, type, data } : { ok: false };
     } catch { return { ok: false }; }
   }
   const up = text.toUpperCase().replace(/\s+/g, '');
