@@ -2,7 +2,7 @@
 // A real backend would replace the functions in this file and nothing else.
 import { CITIES, PRICES, GROUP_MIN, GROUP_OFF, FEE, CAPACITY, SEED_TICKETS, WINES, WINERIES, SEED_B2B, salesHistory } from './data/seed.js';
 
-export const DEFAULT_SPRINT = 3;
+export const DEFAULT_SPRINT = 4;
 const P = 'awe2:';
 const mem = new Map();
 const subs = new Set();
